@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="330" viewBox="0 0 1000 330">
+<defs><style>
+.s{font-family:'Segoe UI',Ubuntu,Helvetica,Arial,sans-serif} .m{font-family:Consolas,Menlo,'Courier New',monospace}
+.fact{opacity:0;animation:in .8s ease-out forwards}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mind{animation:hl 10s infinite}
+@keyframes hl{0%,18%{fill:#39FF14}22%,100%{fill:#64748B}}
+.bar{animation:grow 1.6s cubic-bezier(.2,.8,.2,1) forwards;transform:scaleX(0)}
+@keyframes grow{to{transform:scaleX(1)}}
+</style></defs>
+<rect x="1" y="1" width="998" height="328" rx="18" fill="#0B1020" stroke="#1E293B" stroke-width="2"/>
+<text x="32" y="46" class="m" font-size="13" fill="#39FF14" letter-spacing="2">01 / A LITTLE ABOUT ME</text>
+<text x="32" y="82" class="s" font-size="26" font-weight="800" fill="#E2E8F0">Curious about what happens under the hood.</text>
+<text x="32" y="110" class="s" font-size="15" fill="#94A3B8">Software Engineering student into backend development, APIs, databases and the</text>
+<text x="32" y="130" class="s" font-size="15" fill="#94A3B8">architecture behind dependable systems — with a soft spot for applied AI.</text>
+<g class="fact" style="animation-delay:0.2s">
+<rect x="32" y="156" width="140" height="74" rx="12" fill="#111827" stroke="#1E293B"/>
+<text x="46" y="184" font-size="18">📍</text>
+<text x="72" y="182" class="m" font-size="10.5" fill="#64748B">BASED IN</text>
+<text x="46" y="214" class="s" font-size="14" font-weight="700" fill="#E2E8F0">Colombia</text></g>
+<g class="fact" style="animation-delay:0.45s">
+<rect x="184" y="156" width="140" height="74" rx="12" fill="#111827" stroke="#1E293B"/>
+<text x="198" y="184" font-size="18">🎓</text>
+<text x="224" y="182" class="m" font-size="10.5" fill="#64748B">STUDYING</text>
+<text x="198" y="214" class="s" font-size="14" font-weight="700" fill="#E2E8F0">Software Eng.</text></g>
+<g class="fact" style="animation-delay:0.7s">
+<rect x="336" y="156" width="140" height="74" rx="12" fill="#111827" stroke="#1E293B"/>
+<text x="350" y="184" font-size="18">⚙️</text>
+<text x="376" y="182" class="m" font-size="10.5" fill="#64748B">FOCUS</text>
+<text x="350" y="214" class="s" font-size="14" font-weight="700" fill="#E2E8F0">Backend &amp; APIs</text></g>
+<g class="fact" style="animation-delay:0.95s">
+<rect x="488" y="156" width="140" height="74" rx="12" fill="#111827" stroke="#1E293B"/>
+<text x="502" y="184" font-size="18">💼</text>
+<text x="528" y="182" class="m" font-size="10.5" fill="#64748B">STATUS</text>
+<text x="502" y="214" class="s" font-size="13" font-weight="700" fill="#E2E8F0">Open to internships</text></g>
+<text x="32" y="266" class="m" font-size="11" fill="#64748B" letter-spacing="2">AREAS OF FOCUS</text>
+<text x="32" y="290" class="s" font-size="12.5" fill="#CBD5E1">Backend</text>
+<rect x="32" y="298" width="140" height="6" rx="3" fill="#1E293B"/>
+<rect x="32" y="298" width="126" height="6" rx="3" fill="#3B82F6" class="bar" style="transform-origin:32px 0;animation-delay:0.6s"/>
+<text x="184" y="290" class="s" font-size="12.5" fill="#CBD5E1">Databases</text>
+<rect x="184" y="298" width="140" height="6" rx="3" fill="#1E293B"/>
+<rect x="184" y="298" width="112" height="6" rx="3" fill="#38BDF8" class="bar" style="transform-origin:184px 0;animation-delay:0.8s"/>
+<text x="336" y="290" class="s" font-size="12.5" fill="#CBD5E1">System design</text>
+<rect x="336" y="298" width="140" height="6" rx="3" fill="#1E293B"/>
+<rect x="336" y="298" width="98" height="6" rx="3" fill="#A855F7" class="bar" style="transform-origin:336px 0;animation-delay:1.0s"/>
+<text x="488" y="290" class="s" font-size="12.5" fill="#CBD5E1">Applied AI / CV</text>
+<rect x="488" y="298" width="140" height="6" rx="3" fill="#1E293B"/>
+<rect x="488" y="298" width="91" height="6" rx="3" fill="#39FF14" class="bar" style="transform-origin:488px 0;animation-delay:1.2000000000000002s"/>
+<line x1="660" y1="40" x2="660" y2="300" stroke="#1E293B" stroke-width="2"/>
+<text x="690" y="46" class="m" font-size="13" fill="#38BDF8" letter-spacing="2">02 / HOW I THINK</text>
+<text x="690" y="90" class="m mind" font-size="13" style="animation-delay:0s" fill="#64748B">01</text>
+<text x="726" y="90" class="s" font-size="16" font-weight="600" fill="#E2E8F0">Understand the problem</text>
+<text x="690" y="136" class="m mind" font-size="13" style="animation-delay:2s" fill="#64748B">02</text>
+<text x="726" y="136" class="s" font-size="16" font-weight="600" fill="#E2E8F0">Design before coding</text>
+<text x="690" y="182" class="m mind" font-size="13" style="animation-delay:4s" fill="#64748B">03</text>
+<text x="726" y="182" class="s" font-size="16" font-weight="600" fill="#E2E8F0">Keep systems simple</text>
+<text x="690" y="228" class="m mind" font-size="13" style="animation-delay:6s" fill="#64748B">04</text>
+<text x="726" y="228" class="s" font-size="16" font-weight="600" fill="#E2E8F0">Test important behavior</text>
+<text x="690" y="274" class="m mind" font-size="13" style="animation-delay:8s" fill="#64748B">05</text>
+<text x="726" y="274" class="s" font-size="16" font-weight="600" fill="#E2E8F0">Improve continuously</text>
+</svg>

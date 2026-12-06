@@ -14,7 +14,7 @@
 
   <g class="mono">
     <text x="24" y="70" class="l" style="animation-delay:.3s"><tspan class="p">$</tspan><tspan class="c"> whoami</tspan></text>
-    <text x="24" y="94" class="l o" style="animation-delay:1.2s">Wilson Barrera — backend developer</text>
+    <text x="24" y="94" class="l o" style="animation-delay:1.2s">software_engineering_student @ Colombia</text>
     <text x="24" y="126" class="l" style="animation-delay:2.4s"><tspan class="p">$</tspan><tspan class="c"> cat focus.json</tspan></text>
     <text x="24" y="150" class="l" style="animation-delay:3.3s"><tspan class="o">{ </tspan><tspan class="k">"backend"</tspan><tspan class="o">: </tspan><tspan class="y">["Java","Spring","Laravel"]</tspan><tspan class="o">,</tspan></text>
     <text x="44" y="174" class="l" style="animation-delay:3.9s"><tspan class="k">"ai"</tspan><tspan class="o">: </tspan><tspan class="y">["YOLO","OpenCV","MCP"]</tspan><tspan class="o">,</tspan></text>
