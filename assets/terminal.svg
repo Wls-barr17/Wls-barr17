@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="290" viewBox="0 0 720 290">
+  <style>
+    .mono{font-family:Consolas,Menlo,'Courier New',monospace;font-size:15px}
+    .l{opacity:0;animation:show 14s infinite both}
+    @keyframes show{0%{opacity:0;transform:translateX(-6px)}2%{opacity:1;transform:none}88%{opacity:1}92%,100%{opacity:0}}
+    .p{fill:#39FF14}.c{fill:#E2E8F0}.o{fill:#94A3B8}.k{fill:#38BDF8}.y{fill:#FACC15}
+    .cur{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+  </style>
+  <rect x="1" y="1" width="718" height="288" rx="14" fill="#0B1020" stroke="#1E293B" stroke-width="2"/>
+  <rect x="1" y="1" width="718" height="36" rx="14" fill="#111827"/>
+  <rect x="1" y="24" width="718" height="13" fill="#111827"/>
+  <circle cx="26" cy="19" r="6" fill="#FF5F56"/><circle cx="46" cy="19" r="6" fill="#FFBD2E"/><circle cx="66" cy="19" r="6" fill="#27C93F"/>
+  <text x="360" y="24" text-anchor="middle" class="mono" font-size="13" fill="#64748B">wilson@dev: ~</text>
+
+  <g class="mono">
+    <text x="24" y="70" class="l" style="animation-delay:.3s"><tspan class="p">$</tspan><tspan class="c"> whoami</tspan></text>
+    <text x="24" y="94" class="l o" style="animation-delay:1.2s">Wilson Barrera — backend developer</text>
+    <text x="24" y="126" class="l" style="animation-delay:2.4s"><tspan class="p">$</tspan><tspan class="c"> cat focus.json</tspan></text>
+    <text x="24" y="150" class="l" style="animation-delay:3.3s"><tspan class="o">{ </tspan><tspan class="k">"backend"</tspan><tspan class="o">: </tspan><tspan class="y">["Java","Spring","Laravel"]</tspan><tspan class="o">,</tspan></text>
+    <text x="44" y="174" class="l" style="animation-delay:3.9s"><tspan class="k">"ai"</tspan><tspan class="o">: </tspan><tspan class="y">["YOLO","OpenCV","MCP"]</tspan><tspan class="o">,</tspan></text>
+    <text x="44" y="198" class="l" style="animation-delay:4.5s"><tspan class="k">"now"</tspan><tspan class="o">: </tspan><tspan class="y">"AgroGuardian 🐄"</tspan><tspan class="o"> }</tspan></text>
+    <text x="24" y="230" class="l" style="animation-delay:5.8s"><tspan class="p">$</tspan><tspan class="c"> ./build --never-stop</tspan></text>
+    <text x="24" y="254" class="l" style="animation-delay:6.8s"><tspan class="p">✔</tspan><tspan class="o"> compiling ideas... </tspan><tspan class="p">done</tspan><tspan class="p cur"> ▌</tspan></text>
+  </g>
+</svg>

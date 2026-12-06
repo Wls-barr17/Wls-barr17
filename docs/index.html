@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wilson.dev — 3D Portfolio</title>
+<style>
+  :root{--blue:#3B82F6;--sky:#38BDF8;--neon:#39FF14;--bg:#050816;--txt:#E2E8F0;--muted:#94A3B8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',Ubuntu,Helvetica,Arial,sans-serif;overflow-x:hidden}
+  canvas#bg{position:fixed;inset:0;z-index:0}
+  main{position:relative;z-index:1}
+  section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8vh 8vw}
+  .mono{font-family:Consolas,Menlo,'Courier New',monospace}
+  .tag{color:var(--neon);font-size:14px;letter-spacing:.1em}
+  h1{font-size:clamp(42px,7vw,96px);font-weight:800;line-height:1.05;margin:.3em 0}
+  h1 span{background:linear-gradient(90deg,var(--blue),var(--sky),var(--neon));-webkit-background-clip:text;background-clip:text;color:transparent}
+  h2{font-size:clamp(28px,4vw,48px);margin-bottom:1em}
+  p.lead{color:var(--muted);font-size:clamp(16px,2vw,22px);max-width:640px}
+  #typed::after{content:'▌';color:var(--neon);animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .links{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+  .btn{padding:12px 20px;border:1px solid rgba(56,189,248,.4);border-radius:10px;color:var(--txt);text-decoration:none;backdrop-filter:blur(8px);background:rgba(15,23,42,.5);transition:.25s}
+  .btn:hover{border-color:var(--neon);box-shadow:0 0 24px rgba(57,255,20,.35);transform:translateY(-2px)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;max-width:1100px}
+  .card{padding:24px;border-radius:16px;background:rgba(15,23,42,.55);border:1px solid rgba(56,189,248,.2);backdrop-filter:blur(10px);transition:transform .2s,border-color .2s;transform-style:preserve-3d;color:inherit;text-decoration:none;display:block}
+  .card:hover{border-color:var(--neon)}
+  .card h3{margin-bottom:8px}.card p{color:var(--muted);font-size:15px;line-height:1.5}
+  .card .stack{margin-top:14px;font-size:12px;color:var(--sky)}
+  .hint{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:2;color:var(--muted);font-size:12px;opacity:.7}
+  footer{padding:40px 8vw;color:var(--muted);text-align:center;position:relative;z-index:1}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<main>
+  <section>
+    <div class="tag mono">&gt; hello_world.init()</div>
+    <h1>Hi, I'm <span>Wilson</span></h1>
+    <p class="lead mono" id="typed"></p>
+    <div class="links">
+      <a class="btn" href="https://github.com/Wls-barr17">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/wilson-bbarrera">LinkedIn</a>
+      <a class="btn" href="https://dev.to/wls-barr17">DEV.to</a>
+      <a class="btn" href="mailto:wilsonbarrera.ac@gmail.com">Email</a>
+    </div>
+  </section>
+  <section>
+    <h2>Featured projects</h2>
+    <div class="grid">
+      <a class="card" href="https://github.com/Wls-barr17/agroguardian-cattle-detection-model">
+        <h3>🐄 AgroGuardian</h3>
+        <p>Computer vision system using YOLO to detect and count cattle in real-world environments.</p>
+        <div class="stack mono">Python · YOLO · OpenCV</div>
+      </a>
+      <a class="card" href="https://github.com/Wls-barr17/outfitly-ai-telegram">
+        <h3>👕 Outfitly AI</h3>
+        <p>Telegram assistant that combines AI, weather data and user preferences to recommend outfits.</p>
+        <div class="stack mono">Telegram Bot API · AI · MCP</div>
+      </a>
+      <div class="card">
+        <h3>⚔️ Slime Wars</h3>
+        <p>2D combat game built with GameMaker Studio, focused on gameplay mechanics and state management.</p>
+        <div class="stack mono">GameMaker Studio</div>
+      </div>
+      <div class="card">
+        <h3>📱 AgroGuardian Mobile</h3>
+        <p>Android app that supports livestock monitoring workflows.</p>
+        <div class="stack mono">Android · Firebase</div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="mono">“Give your best, put your heart into everything. Even if you fail, you'll be better for it.”</footer>
+<div class="hint mono">move your mouse · scroll</div>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+const canvas = document.getElementById('bg');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x050816, 0.035);
+const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 200);
+camera.position.set(0, 0, 9);
+
+// Core: wireframe icosahedron + inner glowing points
+const core = new THREE.Group();
+const ico = new THREE.Mesh(
+  new THREE.IcosahedronGeometry(2.2, 1),
+  new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true, transparent: true, opacity: 0.55 })
+);
+const inner = new THREE.Points(
+  new THREE.IcosahedronGeometry(1.5, 4),
+  new THREE.PointsMaterial({ color: 0x39ff14, size: 0.035, transparent: true, opacity: 0.9 })
+);
+const ring = new THREE.Mesh(
+  new THREE.TorusGeometry(3.1, 0.01, 8, 200),
+  new THREE.MeshBasicMaterial({ color: 0x3b82f6 })
+);
+ring.rotation.x = Math.PI / 2.4;
+const sat = new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 16), new THREE.MeshBasicMaterial({ color: 0x39ff14 }));
+core.add(ico, inner, ring, sat);
+scene.add(core);
+
+// Starfield
+const N = 2500, pos = new Float32Array(N * 3);
+for (let i = 0; i < N; i++) {
+  pos[i*3] = (Math.random() - .5) * 80;
+  pos[i*3+1] = (Math.random() - .5) * 80;
+  pos[i*3+2] = (Math.random() - .5) * 80;
+}
+const sg = new THREE.BufferGeometry();
+sg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+const stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 0.06, transparent: true, opacity: .7 }));
+scene.add(stars);
+
+// Synthwave grid floor
+const grid = new THREE.GridHelper(120, 60, 0xa855f7, 0xa855f7);
+grid.material.transparent = true; grid.material.opacity = 0.35;
+grid.position.y = -4;
+scene.add(grid);
+
+// Interaction
+const mouse = { x: 0, y: 0 };
+addEventListener('pointermove', e => {
+  mouse.x = e.clientX / innerWidth - .5;
+  mouse.y = e.clientY / innerHeight - .5;
+});
+let scrollY = 0;
+addEventListener('scroll', () => { scrollY = window.scrollY / innerHeight; });
+
+function resize() {
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  core.position.x = innerWidth > 900 ? 3.2 : 0;
+}
+addEventListener('resize', resize); resize();
+
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const t = clock.getElapsedTime();
+  ico.rotation.x = t * 0.15; ico.rotation.y = t * 0.25;
+  inner.rotation.y = -t * 0.3;
+  inner.scale.setScalar(1 + Math.sin(t * 2) * 0.04);
+  sat.position.set(Math.cos(t) * 3.1, Math.sin(t) * 3.1 * Math.cos(ring.rotation.x), Math.sin(t) * 3.1 * Math.sin(ring.rotation.x));
+  core.rotation.y += (mouse.x * 0.8 - core.rotation.y) * 0.05;
+  core.rotation.x += (mouse.y * 0.5 - core.rotation.x) * 0.05;
+  stars.rotation.y = t * 0.01;
+  grid.position.z = (t * 2) % 2;
+  camera.position.y = -scrollY * 2.5;
+  camera.position.z = 9 + scrollY * 3;
+  camera.lookAt(0, camera.position.y * 0.6, 0);
+  renderer.render(scene, camera);
+});
+
+// Typing effect
+const lines = ['Backend Developer', 'APIs, automation, databases & a bit of AI', 'Works on my machine ™', 'Still learning, still building'];
+const el = document.getElementById('typed');
+let li = 0, ci = 0, del = false;
+(function type() {
+  const s = lines[li];
+  el.textContent = s.slice(0, ci);
+  if (!del && ci < s.length) ci++;
+  else if (!del) { del = true; return setTimeout(type, 1400); }
+  else if (ci > 0) ci--;
+  else { del = false; li = (li + 1) % lines.length; }
+  setTimeout(type, del ? 35 : 70);
+})();
+
+// 3D tilt on cards
+document.querySelectorAll('.card').forEach(c => {
+  c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    c.style.transform = `perspective(700px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateZ(6px)`;
+  });
+  c.addEventListener('pointerleave', () => c.style.transform = '');
+});
+</script>
+</body>
+</html>

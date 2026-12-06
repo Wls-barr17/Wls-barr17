@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="140" viewBox="0 0 1000 140">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0F172A" stop-opacity="0"/>
+      <stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="w1" x1="0" x2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#39FF14"/></linearGradient>
+    <style>
+      .t{font-family:Consolas,Menlo,'Courier New',monospace;font-size:20px;fill:#E2E8F0}
+      .dot{animation:pulse 1.6s ease-in-out infinite}
+      @keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+    </style>
+  </defs>
+  <rect width="1000" height="140" fill="url(#bg)"/>
+  <path fill="#3B82F6" fill-opacity=".25">
+    <animate attributeName="d" dur="7s" repeatCount="indefinite"
+      values="M0 70 C 250 30, 500 110, 1000 60 L1000 140 L0 140 Z;
+              M0 60 C 300 110, 600 20, 1000 80 L1000 140 L0 140 Z;
+              M0 70 C 250 30, 500 110, 1000 60 L1000 140 L0 140 Z"/>
+  </path>
+  <path fill="url(#w1)" fill-opacity=".35">
+    <animate attributeName="d" dur="9s" repeatCount="indefinite"
+      values="M0 90 C 300 60, 700 130, 1000 90 L1000 140 L0 140 Z;
+              M0 100 C 250 130, 650 60, 1000 100 L1000 140 L0 140 Z;
+              M0 90 C 300 60, 700 130, 1000 90 L1000 140 L0 140 Z"/>
+  </path>
+  <circle cx="378" cy="118" r="6" fill="#39FF14" class="dot"/>
+  <text x="392" y="125" class="t">Wilson.dev  |  status: building</text>
+</svg>
